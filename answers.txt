@@ -1,0 +1,61 @@
+- Process Creation using fork()
+The fork() function creates a child process
+ The parent and child have different PIDs
+- If the return value is 0, it is the child process
+- If the return value is positive, it is the parent process
+- If the return value is -1, fork() failed
+
+
+
+- Starting a Process in the Background
+sleep 300 &
+jobs
+
+The "&" runs the process in the background, and "jobs" shows the running background jobs.
+
+
+
+- Stopping a Process
+ps aux | grep sleep
+kill PID
+
+I use "ps aux | grep sleep" to find the process ID, then use "kill" to stop it
+
+
+
+
+- Pausing and Resuming a Process
+kill -STOP PID
+kill -CONT PID
+
+"kill -STOP" pauses the process, and "kill -CONT" resumes it
+
+
+- Role of the Linker
+The linker connects two or more files together to create one executable program
+
+ "file1.c" contains the "hello()" function, and "file2.c" calls it
+
+gcc file1.c file2.c -o output_program
+./output_program
+
+Output:
+
+Hello from file1!
+
+
+
+- Role of the Loader
+
+The loader loads the program into memory so it can run
+
+ I used these commands:
+
+gcc simple_program.c -o simple_program
+./simple_program
+ldd simple_program
+
+The "ldd" command shows the shared libraries used by the program
+
+
+Ahmed Abdelwahed 24102305
